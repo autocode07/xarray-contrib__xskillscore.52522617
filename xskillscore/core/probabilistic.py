@@ -143,16 +143,8 @@ def crps_quadrature(
         return res.mean(dim, keep_attrs=keep_attrs)
 
 
-def crps_ensemble(
-    observations,
-    forecasts,
-    member_weights=None,
-    issorted=False,
-    member_dim="member",
-    dim=None,
-    weights=None,
-    keep_attrs=False,
-):
+def crps_ensemble(observations, forecasts, member_weights=None, issorted=
+    False, member_dim='member', dim=None, weights=None, keep_attrs=False):
     """Continuous Ranked Probability Score with the ensemble distribution
 
     Parameters
@@ -191,20 +183,8 @@ def crps_ensemble(
     --------
     properscoring.crps_ensemble
     """
-    res = xr.apply_ufunc(
-        properscoring.crps_ensemble,
-        observations,
-        forecasts,
-        input_core_dims=[[], [member_dim]],
-        kwargs={"axis": -1, "issorted": issorted, "weights": member_weights},
-        dask="parallelized",
-        output_dtypes=[float],
-        keep_attrs=keep_attrs,
-    )
-    if weights is not None:
-        return res.weighted(weights).mean(dim, keep_attrs=keep_attrs)
-    else:
-        return res.mean(dim, keep_attrs=keep_attrs)
+    """TODO: Implement this function"""
+    pass
 
 
 def brier_score(observations, forecasts, dim=None, weights=None, keep_attrs=False):

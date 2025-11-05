@@ -539,6 +539,7 @@ def spearman_r(a, b, dim=None, weights=None, skipna=False, keep_attrs=False):
     a, b = xr.broadcast(a, b, exclude=dim)
     a, b, new_dim, weights = _stack_input_if_needed(a, b, dim, weights)
     weights = _preprocess_weights(a, dim, new_dim, weights)
+
     input_core_dims = _determine_input_core_dims(new_dim, weights)
 
     return xr.apply_ufunc(
